@@ -23,7 +23,7 @@ export default function ProductDetails({
                 Visit {product.store.name}
             </Link>
             <PublicVouchers vouchers={publicVouchers} />
-            <div className="grid items-start gap-6 md:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+            <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
                 <ProductCard product={{ ...product, seller: product.store.name }} saved={saved} />
                 <Card>
                     <h2 className="text-lg font-semibold">Product details</h2>

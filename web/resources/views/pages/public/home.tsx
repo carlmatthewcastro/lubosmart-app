@@ -2,6 +2,7 @@ import AuthFeedback from '@/components/auth/auth-feedback';
 import AppWordmark from '@/components/branding/app-wordmark';
 import HomeDeliveryTruck from '@/components/marketplace/home-delivery-truck';
 import HomeDiscovery from '@/components/marketplace/home-discovery';
+import IsabellaSurprise from '@/components/marketplace/isabella-surprise';
 import PublicHeader from '@/components/navigation/public-header';
 import { SkipLink } from '@/components/shell/skip-link';
 import type { SharedData } from '@/types';
@@ -165,6 +166,7 @@ export default function Home({
                         </div>
                     </div>
                     <figure className="home-shopping-scene" aria-label="Shop local with cash on delivery">
+                        {!backdrop && <IsabellaSurprise />}
                         <span className="home-scene-orbit" aria-hidden="true" />
                         <Sparkles className="home-scene-spark home-scene-spark-top" aria-hidden="true" />
                         <Sparkles className="home-scene-spark home-scene-spark-bottom" aria-hidden="true" />

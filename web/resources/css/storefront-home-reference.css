@@ -676,23 +676,6 @@
         border-radius: 50%;
         background: var(--accent);
     }
-    :is(.reference-home, .reference-catalog) .reference-nav {
-        display: none;
-        position: absolute;
-        left: 12px;
-        right: 12px;
-        top: calc(100% - 4px);
-        z-index: 20;
-        width: auto;
-        padding: 8px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: var(--card);
-        box-shadow: 0 12px 24px color-mix(in srgb, var(--foreground) 12%, transparent);
-    }
-    :is(.reference-home, .reference-catalog) .reference-nav.is-open {
-        display: grid;
-    }
     :is(.reference-home, .reference-catalog) .reference-nav a {
         min-height: 44px;
     }
@@ -1411,4 +1394,146 @@
 /* Reserve the delivery lane below hero content at every breakpoint. */
 .reference-home .reference-hero {
     padding-bottom: 120px;
+}
+
+/* Mobile reflow: keep desktop composition above 700px unchanged. */
+@media (max-width: 700px) {
+    .reference-page.reference-home > .reference-header {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+    .reference-home > .reference-header .home-menu-toggle {
+        width: 44px;
+    }
+    .reference-home > .reference-header .reference-brand {
+        min-width: 0;
+        width: fit-content;
+    }
+    .reference-home > .reference-header .home-navbar-search {
+        grid-column: 1 / -1;
+        min-width: 0;
+        width: 100%;
+    }
+    .reference-home .reference-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 48px 20px 112px;
+    }
+    .reference-home .reference-hero h1 {
+        max-width: none;
+        font-size: clamp(30px, 7vw, 44px);
+        line-height: 1.12;
+    }
+    .reference-home .reference-hero .reference-eyebrow {
+        font-size: 12px;
+    }
+    .reference-home .reference-hero p:not(.reference-eyebrow) {
+        max-width: none;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .reference-home .reference-hero img {
+        position: static;
+        width: 100%;
+        height: clamp(180px, 48vw, 260px);
+        transform: none;
+    }
+    .reference-home .reference-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .reference-home .reference-actions .reference-button {
+        white-space: normal;
+        text-align: center;
+        padding: 10px 8px;
+    }
+    .reference-home .reference-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .reference-home .reference-services > div {
+        padding: 12px 8px;
+    }
+    .reference-home .reference-services > div + div {
+        padding-left: 8px;
+    }
+    .reference-home .reference-services h2 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+    .reference-home .reference-categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .reference-home .reference-categories span {
+        font-size: 12px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+    .reference-home .reference-section-heading {
+        flex-wrap: wrap;
+    }
+    .reference-home .reference-section-heading a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 13px;
+    }
+    .reference-home .reference-offer {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+    }
+    .reference-home .reference-offer h2 {
+        font-size: 20px;
+    }
+    .reference-home .reference-offer p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .reference-home .reference-offer > .reference-button {
+        min-height: 44px;
+        font-size: 14px;
+    }
+    .reference-home .home-footer-group > summary,
+    .reference-home .home-footer-group a {
+        min-height: 44px;
+        font-size: 14px;
+    }
+    .reference-home .home-footer-bottom {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+@media (max-width: 379px) {
+    .reference-home .reference-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Public pages share the same drawer on phones and tablets. */
+@media (max-width: 1100px) {
+    .reference-page.reference-home > .reference-header {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+    .reference-home > .reference-header .reference-nav {
+        display: none;
+    }
+    .reference-home > .reference-header .home-menu-toggle {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+    .reference-home > .reference-header .home-navbar-search {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+    }
 }

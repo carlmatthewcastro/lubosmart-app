@@ -1,0 +1,72 @@
+.isabella-surprise {
+    background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 65%), var(--card);
+}
+.isabella-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 12px 24px;
+    overflow: hidden;
+}
+.isabella-stage img {
+    width: auto;
+    height: min(34dvh, 288px);
+    max-width: 100%;
+    object-fit: contain;
+    transform-origin: 50% 90%;
+    filter: drop-shadow(0 12px 12px color-mix(in srgb, var(--primary) 20%, transparent));
+}
+.isabella-heart {
+    position: absolute;
+    top: 25%;
+    color: var(--primary);
+}
+.isabella-heart svg {
+    width: 28px;
+    height: 28px;
+    fill: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+.isabella-heart-left {
+    left: 12%;
+    rotate: -15deg;
+}
+.isabella-heart-right {
+    right: 12%;
+    top: 45%;
+    rotate: 15deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .isabella-stage img {
+        animation: isabella-happy-dance 1.2s ease-in-out infinite;
+    }
+    .isabella-heart {
+        animation: isabella-heart-bounce 1.2s ease-in-out infinite alternate;
+    }
+    .isabella-heart-right {
+        animation-delay: -0.6s;
+    }
+    .isabella-stage[data-dancing='false'] :is(img, .isabella-heart) {
+        animation-play-state: paused;
+    }
+}
+@keyframes isabella-happy-dance {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(0) rotate(5deg);
+    }
+    75% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+}
+@keyframes isabella-heart-bounce {
+    to {
+        transform: translateY(-12px) scale(1.1);
+    }
+}
