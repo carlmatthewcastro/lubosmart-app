@@ -42,16 +42,16 @@ export default function PublicHeader({ home = false }: { home?: boolean }) {
                     </SheetTrigger>
                     <SheetContent
                         side="left"
-                        className="bg-card text-card-foreground flex h-dvh w-[min(22rem,calc(100vw-2rem))] flex-col gap-0 overflow-hidden rounded-r-3xl p-0 sm:max-w-none"
+                        className="bg-card text-card-foreground flex h-dvh w-[min(19rem,calc(100vw-2rem))] flex-col gap-0 overflow-hidden rounded-r-3xl p-0 sm:max-w-none"
                     >
-                        <div className="border-b px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pr-14 pb-5">
+                        <div className="border-b px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pr-14 pb-4">
                             <SheetTitle className="flex items-center gap-2">
-                                <img src={assets.brand.logo} width={40} height={40} alt="" />
-                                <AppWordmark className="text-lg" />
+                                <img src={assets.brand.logo} width={32} height={32} alt="" />
+                                <AppWordmark className="text-base" />
                             </SheetTitle>
-                            <SheetDescription className="mt-3 text-sm">Local finds. Everyday favorites.</SheetDescription>
+                            <SheetDescription className="mt-2 text-xs leading-relaxed">Local finds. Everyday favorites.</SheetDescription>
                         </div>
-                        <nav aria-label="Mobile navigation" className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4">
+                        <nav aria-label="Mobile navigation" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain p-3">
                             {[
                                 { href: '/', label: 'Home', icon: House },
                                 { href: '/shop', label: 'Shop', icon: ShoppingBag },
@@ -64,11 +64,11 @@ export default function PublicHeader({ home = false }: { home?: boolean }) {
                                             href={item.href}
                                             aria-current={active ? 'page' : undefined}
                                             className={cn(
-                                                'hover:bg-accent focus-visible:ring-ring flex min-h-14 items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none',
+                                                'hover:bg-accent focus-visible:ring-ring flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none',
                                                 active && 'bg-accent text-primary font-semibold',
                                             )}
                                         >
-                                            <item.icon aria-hidden="true" className="size-5 shrink-0" />
+                                            <item.icon aria-hidden="true" className="size-[18px] shrink-0" />
                                             {item.label}
                                             {active && <span aria-hidden="true" className="bg-primary ml-auto size-1.5 rounded-full" />}
                                         </Link>
@@ -76,12 +76,14 @@ export default function PublicHeader({ home = false }: { home?: boolean }) {
                                 );
                             })}
                         </nav>
-                        <div className="bg-accent/40 grid shrink-0 gap-3 border-t px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-                            <p className="text-muted-foreground text-sm">{auth.user ? 'Your LubosMart account' : 'Find your next local favorite.'}</p>
+                        <div className="bg-accent/40 grid shrink-0 gap-2 border-t px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                            <p className="text-muted-foreground text-xs leading-relaxed">
+                                {auth.user ? 'Your LubosMart account' : 'Find your next local favorite.'}
+                            </p>
                             <SheetClose asChild>
                                 <Link
                                     href={auth.user ? route('dashboard') : route('login')}
-                                    className="bg-primary text-primary-foreground focus-visible:ring-ring flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                                    className="bg-primary text-primary-foreground focus-visible:ring-ring flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-[13px] font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                                 >
                                     {auth.user ? <LayoutDashboard aria-hidden="true" className="size-5" /> : null}
                                     {auth.user ? 'Open dashboard' : 'Sign In / Sign Up'}

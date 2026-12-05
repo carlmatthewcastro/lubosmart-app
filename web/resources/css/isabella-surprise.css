@@ -9,14 +9,14 @@
     display: grid;
     place-items: center;
     min-height: 0;
-    margin-block: 16px;
+    margin-block: 12px;
     padding: 12px 24px;
     overflow: hidden;
 }
 .isabella-stage::before {
     content: '';
     position: absolute;
-    width: min(72%, 220px);
+    width: min(72%, 196px);
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--accent);
@@ -24,7 +24,7 @@
 .isabella-stage img {
     position: relative;
     width: auto;
-    height: clamp(130px, 28dvh, 230px);
+    height: clamp(130px, 25dvh, 200px);
     max-width: 100%;
     object-fit: contain;
     transform-origin: 50% 90%;

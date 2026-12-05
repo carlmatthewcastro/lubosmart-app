@@ -48,7 +48,7 @@ export default function IsabellaSurprise() {
             />
             <Dialog open={open} onOpenChange={changeOpen}>
                 <DialogContent
-                    className="isabella-surprise max-w-[440px] gap-0 rounded-3xl p-5 text-center sm:p-7"
+                    className="isabella-surprise max-w-[400px] gap-0 rounded-3xl p-5 text-center sm:p-6"
                     onCloseAutoFocus={(event) => {
                         event.preventDefault();
                         trigger.current?.focus();
@@ -76,14 +76,14 @@ export default function IsabellaSurprise() {
                     >
                         {muted ? <VolumeX aria-hidden="true" className="size-4" /> : <Volume2 aria-hidden="true" className="size-4" />}
                     </button>
-                    <DialogHeader className="items-center gap-0 space-y-0 pt-9 pr-0 text-center">
+                    <DialogHeader className="items-center gap-0 space-y-0 pt-8 pr-0 text-center">
                         <span className="bg-accent text-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium">
                             <Sparkles aria-hidden="true" className="size-3.5" />A little LubosMart surprise.
                         </span>
-                        <DialogTitle className="mt-4 text-[26px] leading-tight font-semibold tracking-tight sm:text-[28px]">
+                        <DialogTitle className="mt-3 text-[23px] leading-tight font-semibold tracking-tight sm:text-2xl">
                             Pawsitively happy!
                         </DialogTitle>
-                        <DialogDescription className="mt-2 text-sm leading-relaxed">You found Isabella's secret happy place!</DialogDescription>
+                        <DialogDescription className="mt-2 text-[13px] leading-relaxed">You found Isabella's secret happy place!</DialogDescription>
                     </DialogHeader>
                     <div className="isabella-stage">
                         <span className="isabella-heart isabella-heart-left" aria-hidden="true">
@@ -106,11 +106,11 @@ export default function IsabellaSurprise() {
                         Sending you happy paws, tail wags, and good vibes!
                     </p>
                     <DialogClose asChild>
-                        <Button className="mt-5 min-h-12 w-full gap-2 rounded-xl">
+                        <Button className="mt-4 min-h-11 w-full gap-2 rounded-xl py-2 text-[13px] font-medium">
                             Continue happy shopping <ArrowRight aria-hidden="true" className="size-4" />
                         </Button>
                     </DialogClose>
-                    <p className="text-muted-foreground mt-4 text-[11px]">Made with love by LubosMart {'\u2661'}</p>
+                    <p className="text-muted-foreground mt-3 text-[11px]">Made with love by LubosMart {'\u2661'}</p>
                 </DialogContent>
             </Dialog>
         </>
