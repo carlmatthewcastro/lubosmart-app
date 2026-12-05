@@ -364,3 +364,31 @@
     border-radius: 1rem;
     padding: 1rem;
 }
+
+@media (max-width: 639px) {
+    .checkout-refined.shopping-bag-summary {
+        padding: 16px;
+    }
+    .shopping-bag-item {
+        padding: 12px;
+        gap: 12px;
+    }
+    .shopping-bag-product {
+        gap: 12px;
+        overflow-wrap: anywhere;
+    }
+    .shopping-bag-photo {
+        width: 64px;
+        height: 80px;
+    }
+    .shopping-bag-option-heading {
+        flex-wrap: wrap;
+    }
+    .shopping-bag-option-heading > .flex-1 {
+        flex-basis: 8rem;
+    }
+    .shopping-bag-total-payment {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

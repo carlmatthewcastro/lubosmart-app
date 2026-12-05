@@ -125,7 +125,7 @@ export function Page({
     );
 }
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-    return <section className={cn('workspace-card bg-card min-w-0 rounded-2xl border p-5 sm:p-6', className)}>{children}</section>;
+    return <section className={cn('workspace-card bg-card min-w-0 rounded-2xl border p-4 min-[400px]:p-5 sm:p-6', className)}>{children}</section>;
 }
 export function Empty({ title, description, href, label }: { title: string; description: string; href?: string; label?: string }) {
     return (

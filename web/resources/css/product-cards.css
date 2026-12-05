@@ -136,3 +136,22 @@
     white-space: normal;
     overflow-wrap: anywhere;
 }
+
+@media (max-width: 639px) {
+    :root :is(body, .reference-home, .catalog-storefront) .product-grid.product-grid:not(.catalog-list-view) {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+        gap: 12px;
+    }
+    :root body article.product-card[data-product-card] .reference-button {
+        white-space: normal;
+        padding-inline: 8px;
+        overflow-wrap: anywhere;
+    }
+    :root body article.product-card[data-product-card] .product-card-variants button {
+        min-height: 44px;
+    }
+    :root body article.product-card[data-product-card] .text-primary.text-lg {
+        font-size: 18px;
+        line-height: 26px;
+    }
+}

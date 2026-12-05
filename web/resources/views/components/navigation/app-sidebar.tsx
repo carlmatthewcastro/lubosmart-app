@@ -145,7 +145,7 @@ export function AppSidebar() {
     return (
         <Sidebar collapsible="icon" variant="sidebar">
             <SidebarHeader className="h-18 shrink-0 flex-row items-center gap-2 border-b px-3 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2">
-                <SidebarLogoToggle className="group-data-[collapsible=icon]:mx-auto" />
+                <SidebarLogoToggle mobileLogo className="group-data-[collapsible=icon]:mx-auto" />
                 <Link
                     href="/dashboard"
                     prefetch

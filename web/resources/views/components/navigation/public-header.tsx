@@ -1,10 +1,12 @@
 ﻿import AppWordmark from '@/components/branding/app-wordmark';
 import { ThemeToggle } from '@/components/navigation/theme-toggle';
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { assets } from '@/config/assets';
+import { cn } from '@/lib/utils';
 import type { SharedData } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
-import { Menu, Search, ShoppingCart, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, House, LayoutDashboard, Menu, Search, ShoppingBag, ShoppingCart, Truck } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import '../../../css/reference-marketplace.css';
 import '../../../css/storefront-home-reference.css';
 
@@ -17,7 +19,14 @@ export default function PublicHeader({ home = false }: { home?: boolean }) {
     const currentSearch = query.get('search') ?? '';
     const [search, setSearch] = useState(currentSearch);
     const [menuOpen, setMenuOpen] = useState(false);
-    const menuButton = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        const desktop = window.matchMedia('(min-width: 1101px)');
+        const closeOnDesktop = () => {
+            if (desktop.matches) setMenuOpen(false);
+        };
+        desktop.addEventListener('change', closeOnDesktop);
+        return () => desktop.removeEventListener('change', closeOnDesktop);
+    }, []);
     useEffect(() => {
         setSearch(currentSearch);
         setMenuOpen(false);
@@ -25,33 +34,69 @@ export default function PublicHeader({ home = false }: { home?: boolean }) {
     return (
         <header className="reference-header">
             {home && (
-                <button
-                    ref={menuButton}
-                    type="button"
-                    className="home-menu-toggle reference-icon"
-                    aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-                    aria-expanded={menuOpen}
-                    aria-controls="home-navigation"
-                    onClick={() => setMenuOpen(!menuOpen)}
-                >
-                    {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-                </button>
+                <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+                    <SheetTrigger asChild>
+                        <button type="button" className="home-menu-toggle reference-icon" aria-label="Open navigation">
+                            <Menu aria-hidden="true" />
+                        </button>
+                    </SheetTrigger>
+                    <SheetContent
+                        side="left"
+                        className="bg-card text-card-foreground flex h-dvh w-[min(22rem,calc(100vw-2rem))] flex-col gap-0 overflow-hidden rounded-r-3xl p-0 sm:max-w-none"
+                    >
+                        <div className="border-b px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pr-14 pb-5">
+                            <SheetTitle className="flex items-center gap-2">
+                                <img src={assets.brand.logo} width={40} height={40} alt="" />
+                                <AppWordmark className="text-lg" />
+                            </SheetTitle>
+                            <SheetDescription className="mt-3 text-sm">Local finds. Everyday favorites.</SheetDescription>
+                        </div>
+                        <nav aria-label="Mobile navigation" className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4">
+                            {[
+                                { href: '/', label: 'Home', icon: House },
+                                { href: '/shop', label: 'Shop', icon: ShoppingBag },
+                                { href: route('dashboard'), label: 'Track Order', icon: Truck },
+                            ].map((item) => {
+                                const active = url.split('?')[0] === item.href;
+                                return (
+                                    <SheetClose asChild key={item.label}>
+                                        <Link
+                                            href={item.href}
+                                            aria-current={active ? 'page' : undefined}
+                                            className={cn(
+                                                'hover:bg-accent focus-visible:ring-ring flex min-h-14 items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none',
+                                                active && 'bg-accent text-primary font-semibold',
+                                            )}
+                                        >
+                                            <item.icon aria-hidden="true" className="size-5 shrink-0" />
+                                            {item.label}
+                                            {active && <span aria-hidden="true" className="bg-primary ml-auto size-1.5 rounded-full" />}
+                                        </Link>
+                                    </SheetClose>
+                                );
+                            })}
+                        </nav>
+                        <div className="bg-accent/40 grid shrink-0 gap-3 border-t px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+                            <p className="text-muted-foreground text-sm">{auth.user ? 'Your LubosMart account' : 'Find your next local favorite.'}</p>
+                            <SheetClose asChild>
+                                <Link
+                                    href={auth.user ? route('dashboard') : route('login')}
+                                    className="bg-primary text-primary-foreground focus-visible:ring-ring flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                                >
+                                    {auth.user ? <LayoutDashboard aria-hidden="true" className="size-5" /> : null}
+                                    {auth.user ? 'Open dashboard' : 'Sign In / Sign Up'}
+                                    <ArrowRight aria-hidden="true" className="size-4" />
+                                </Link>
+                            </SheetClose>
+                        </div>
+                    </SheetContent>
+                </Sheet>
             )}
             <Link href="/" className="reference-brand" aria-label="LubosMart home">
                 <img src={assets.brand.logo} width={44} height={44} alt="" />
                 <AppWordmark />
             </Link>
-            <nav
-                id={home ? 'home-navigation' : undefined}
-                aria-label="Main navigation"
-                className={'reference-nav' + (menuOpen ? ' is-open' : '')}
-                onKeyDown={(event) => {
-                    if (event.key === 'Escape') {
-                        setMenuOpen(false);
-                        menuButton.current?.focus();
-                    }
-                }}
-            >
+            <nav id={home ? 'home-navigation' : undefined} aria-label="Main navigation" className="reference-nav">
                 <Link href="/" aria-current={url === '/' ? 'page' : undefined}>
                     Home
                 </Link>
@@ -63,6 +108,11 @@ export default function PublicHeader({ home = false }: { home?: boolean }) {
                 {home && !auth.user && (
                     <Link className="home-mobile-account" href={route('login')}>
                         Sign In / Sign Up
+                    </Link>
+                )}
+                {home && auth.user && (
+                    <Link className="home-mobile-account" href={route('dashboard')}>
+                        Dashboard
                     </Link>
                 )}
             </nav>

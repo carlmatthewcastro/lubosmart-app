@@ -149,6 +149,7 @@ const Sidebar = React.forwardRef<
     }
 >(({ side = 'left', variant = 'sidebar', collapsible = 'offcanvas', className, children, ...props }, ref) => {
     const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+    const mobileTrigger = React.useRef<HTMLElement | null>(null);
 
     if (collapsible === 'none') {
         return (
@@ -164,17 +165,27 @@ const Sidebar = React.forwardRef<
                 <SheetContent
                     data-sidebar="sidebar"
                     data-mobile="true"
-                    className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 pt-12"
+                    className="bg-sidebar text-sidebar-foreground flex h-dvh w-(--sidebar-width) max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-r-3xl p-0 pt-[max(3rem,env(safe-area-inset-top))] pb-[env(safe-area-inset-bottom)]"
                     style={
                         {
                             '--sidebar-width': SIDEBAR_WIDTH_MOBILE,
                         } as React.CSSProperties
                     }
                     side={side}
+                    onOpenAutoFocus={() => {
+                        mobileTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                    }}
+                    onCloseAutoFocus={(event) => {
+                        const trigger = mobileTrigger.current;
+                        if (trigger?.isConnected) {
+                            event.preventDefault();
+                            trigger.focus();
+                        }
+                    }}
                 >
                     <SheetTitle className="sr-only">Sidebar Navigation</SheetTitle>
                     <SheetDescription className="sr-only">Navigate your LubosMart workspace and manage your account.</SheetDescription>
-                    <div className="flex h-full w-full flex-col">{children}</div>
+                    <div className="flex min-h-0 w-full flex-1 flex-col">{children}</div>
                 </SheetContent>
             </Sheet>
         );
