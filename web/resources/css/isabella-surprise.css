@@ -1,21 +1,34 @@
 .isabella-surprise {
-    background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 65%), var(--card);
+    isolation: isolate;
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: 0 20px 60px -20px rgb(20 10 35 / 25%);
 }
 .isabella-stage {
     position: relative;
     display: grid;
     place-items: center;
     min-height: 0;
+    margin-block: 16px;
     padding: 12px 24px;
     overflow: hidden;
 }
+.isabella-stage::before {
+    content: '';
+    position: absolute;
+    width: min(72%, 220px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+}
 .isabella-stage img {
+    position: relative;
     width: auto;
-    height: min(34dvh, 288px);
+    height: clamp(130px, 28dvh, 230px);
     max-width: 100%;
     object-fit: contain;
     transform-origin: 50% 90%;
-    filter: drop-shadow(0 12px 12px color-mix(in srgb, var(--primary) 20%, transparent));
+    filter: drop-shadow(0 8px 8px color-mix(in srgb, var(--primary) 10%, transparent));
 }
 .isabella-heart {
     position: absolute;
@@ -36,7 +49,52 @@
     top: 45%;
     rotate: 15deg;
 }
+.isabella-sparkle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    opacity: 0.65;
+}
+.isabella-sparkle-left {
+    bottom: 22%;
+    left: 18%;
+}
+.isabella-sparkle-right {
+    top: 15%;
+    right: 20%;
+}
+.isabella-confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.isabella-confetti span {
+    position: absolute;
+    top: 0;
+    left: calc(5% + var(--piece) * 6.8%);
+    width: 5px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+}
+.isabella-confetti span:nth-child(3n) {
+    background: var(--brand-orange);
+}
+.isabella-confetti span:nth-child(3n + 1) {
+    background: color-mix(in srgb, var(--primary) 45%, var(--card));
+}
 @media (prefers-reduced-motion: no-preference) {
+    .isabella-surprise[data-state='open'] {
+        animation: isabella-modal-enter 220ms ease-out;
+    }
+    .isabella-confetti span {
+        animation: isabella-confetti-fall 1.6s calc(var(--piece) * 25ms) ease-out both;
+    }
     .isabella-stage img {
         animation: isabella-happy-dance 1.2s ease-in-out infinite;
     }
@@ -46,8 +104,39 @@
     .isabella-heart-right {
         animation-delay: -0.6s;
     }
-    .isabella-stage[data-dancing='false'] :is(img, .isabella-heart) {
-        animation-play-state: paused;
+    .isabella-sparkle {
+        animation: isabella-heart-bounce 2.4s ease-in-out infinite alternate;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .isabella-surprise {
+        animation: none !important;
+    }
+    .isabella-confetti {
+        display: none;
+    }
+}
+@keyframes isabella-modal-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes isabella-confetti-fall {
+    0% {
+        opacity: 0;
+        transform: translateY(-12px) rotate(0);
+    }
+    15% {
+        opacity: 0.65;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(260px) rotate(240deg);
     }
 }
 @keyframes isabella-happy-dance {

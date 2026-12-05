@@ -1,22 +1,39 @@
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Heart, PartyPopper, Pause, Play } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { ArrowRight, Heart, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import '../../../css/isabella-surprise.css';
+import { playIsabellaJingle } from './isabella-jingle';
 
 export default function IsabellaSurprise() {
     const [open, setOpen] = useState(false);
-    const [dancing, setDancing] = useState(true);
+    const [muted, setMuted] = useState(false);
+    const sound = useRef<ReturnType<typeof playIsabellaJingle> | null>(null);
+
+    const stopSound = () => {
+        sound.current?.stop();
+        sound.current = null;
+    };
+    const startSound = () => {
+        stopSound();
+        sound.current = playIsabellaJingle(() => setMuted(true));
+    };
+    useEffect(() => () => sound.current?.stop(), []);
+
+    function changeOpen(next: boolean) {
+        if (!next) stopSound();
+        setOpen(next);
+    }
     const taps = useRef({ count: 0, last: 0 });
     const trigger = useRef<HTMLButtonElement>(null);
 
-    function discover() {
+    function discover(event: MouseEvent<HTMLButtonElement>) {
         const now = performance.now();
         const count = now - taps.current.last > 4000 ? 1 : taps.current.count + 1;
         taps.current = { count, last: now };
         if (count < 5) return;
         taps.current = { count: 0, last: 0 };
-        setDancing(true);
+        if (event.isTrusted && !muted) startSound();
         setOpen(true);
     }
 
@@ -29,30 +46,54 @@ export default function IsabellaSurprise() {
                 onClick={discover}
                 className="focus-visible:ring-ring absolute inset-0 z-10 cursor-pointer touch-manipulation rounded-2xl border-0 bg-transparent focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
             />
-            <Dialog open={open} onOpenChange={setOpen}>
+            <Dialog open={open} onOpenChange={changeOpen}>
                 <DialogContent
-                    className="isabella-surprise gap-5 text-center"
+                    className="isabella-surprise max-w-[440px] gap-0 rounded-3xl p-5 text-center sm:p-7"
                     onCloseAutoFocus={(event) => {
                         event.preventDefault();
                         trigger.current?.focus();
                     }}
                 >
-                    <DialogHeader className="items-center gap-2 pt-4 pr-0 text-center">
-                        <span className="bg-accent text-primary inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
-                            <PartyPopper aria-hidden="true" className="size-4" />A little hidden happiness
+                    <div className="isabella-confetti" aria-hidden="true">
+                        {Array.from({ length: 14 }, (_, index) => (
+                            <span key={index} style={{ '--piece': index } as React.CSSProperties} />
+                        ))}
+                    </div>
+                    <button
+                        type="button"
+                        aria-label={muted ? 'Unmute surprise sound' : 'Mute surprise sound'}
+                        aria-pressed={!muted}
+                        onClick={(event) => {
+                            if (muted) {
+                                setMuted(false);
+                                if (event.isTrusted) startSound();
+                            } else {
+                                setMuted(true);
+                                stopSound();
+                            }
+                        }}
+                        className="text-muted-foreground hover:bg-accent hover:text-primary focus-visible:ring-ring absolute top-3 left-3 flex size-11 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        {muted ? <VolumeX aria-hidden="true" className="size-4" /> : <Volume2 aria-hidden="true" className="size-4" />}
+                    </button>
+                    <DialogHeader className="items-center gap-0 space-y-0 pt-9 pr-0 text-center">
+                        <span className="bg-accent text-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium">
+                            <Sparkles aria-hidden="true" className="size-3.5" />A little LubosMart surprise.
                         </span>
-                        <DialogTitle className="text-2xl leading-tight sm:text-3xl">You found an Easter egg!</DialogTitle>
-                        <DialogDescription className="max-w-xs text-sm leading-relaxed">
-                            Isabella is dancing just for you! A little happy surprise, with lots of love and tail wags.
-                        </DialogDescription>
+                        <DialogTitle className="mt-4 text-[26px] leading-tight font-semibold tracking-tight sm:text-[28px]">
+                            Pawsitively happy!
+                        </DialogTitle>
+                        <DialogDescription className="mt-2 text-sm leading-relaxed">You found Isabella's secret happy place!</DialogDescription>
                     </DialogHeader>
-                    <div className="isabella-stage" data-dancing={dancing}>
+                    <div className="isabella-stage">
                         <span className="isabella-heart isabella-heart-left" aria-hidden="true">
                             <Heart />
                         </span>
                         <span className="isabella-heart isabella-heart-right" aria-hidden="true">
                             <Heart />
                         </span>
+                        <Sparkles className="isabella-sparkle isabella-sparkle-left" aria-hidden="true" />
+                        <Sparkles className="isabella-sparkle isabella-sparkle-right" aria-hidden="true" />
                         <img
                             src="/images/easter-eggs/isabella.png"
                             width={1060}
@@ -60,16 +101,16 @@ export default function IsabellaSurprise() {
                             alt="Isabella, a happy golden dog wearing a pink and black harness"
                         />
                     </div>
-                    <p className="text-muted-foreground text-sm">One tiny discovery. A whole lot of joy.</p>
-                    <div className="flex flex-wrap justify-center gap-3">
-                        <Button variant="outline" onClick={() => setDancing(!dancing)} aria-pressed={!dancing}>
-                            {dancing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-                            {dancing ? 'Pause dance' : 'Keep dancing'}
+                    <p className="text-foreground text-sm font-semibold">A little joy for your shopping day.</p>
+                    <p className="text-muted-foreground mx-auto mt-2 max-w-72 text-xs leading-relaxed">
+                        Sending you happy paws, tail wags, and good vibes!
+                    </p>
+                    <DialogClose asChild>
+                        <Button className="mt-5 min-h-12 w-full gap-2 rounded-xl">
+                            Continue happy shopping <ArrowRight aria-hidden="true" className="size-4" />
                         </Button>
-                        <DialogClose asChild>
-                            <Button>Back to shopping</Button>
-                        </DialogClose>
-                    </div>
+                    </DialogClose>
+                    <p className="text-muted-foreground mt-4 text-[11px]">Made with love by LubosMart {'\u2661'}</p>
                 </DialogContent>
             </Dialog>
         </>
